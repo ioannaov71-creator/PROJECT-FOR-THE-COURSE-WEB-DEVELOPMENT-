@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local environment
+.env
+
+# Local services, database data, downloaded binaries and browser profiles
+.local/
+.npm-cache/
+
+# Working materials: screenshots, logs, report build scripts, sample documents
+report_work/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+~$*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    container_name: kurs-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kurs
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - kurs_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+
+  rest:
+    image: postgrest/postgrest:v12.2.3
+    container_name: kurs-postgrest
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    environment:
+      PGRST_DB_URI: postgres://authenticator:authenticator_password@db:5432/kurs
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: web_anon
+      PGRST_JWT_SECRET: "local_dev_secret_change_this_to_a_long_random_secret_123456"
+      PGRST_OPENAPI_SERVER_PROXY_URI: http://localhost:3000
+      PGRST_DB_EXTRA_SEARCH_PATH: public
+volumes:
+  kurs_data:
